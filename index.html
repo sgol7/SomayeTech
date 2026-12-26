@@ -4,10 +4,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SomayeTech | IT Solutions & Support</title>
+
+<title>SomayeTech | Professional IT Solutions</title>
+
 <meta name="description" content="Professional IT support, networking, system administration and web development services.">
 
 <style>
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+:root {
+    --maroon: #800000;
+    --gold: #FFD700;
+    --dark-maroon: #4D0000;
+    --deep-maroon: #2D0000;
+    --ivory: #FFFDF5;
+    --warm-gray: #F1EDE5;
+    --text: #292323;
+    --muted: #706666;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,144 +34,204 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f9fc;
-    color: #1e293b;
-    line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.7;
 }
 
+/* =========================
+   HEADER
+========================= */
+
 header {
-    background: #0f172a;
+    background: var(--dark-maroon);
     color: white;
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 27px;
     font-weight: bold;
-    color: #38bdf8;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
     font-size: 14px;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #38bdf8;
+    color: var(--gold);
 }
 
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    background: linear-gradient(
+        135deg,
+        var(--deep-maroon),
+        var(--maroon),
+        #990000
+    );
     color: white;
-    padding: 110px 8%;
+    padding: 120px 8%;
     text-align: center;
 }
 
 .hero h1 {
-    font-size: 46px;
-    margin-bottom: 20px;
+    font-size: 48px;
+    line-height: 1.25;
+    margin-bottom: 25px;
 }
 
 .hero h1 span {
-    color: #38bdf8;
+    color: var(--gold);
 }
 
 .hero p {
     font-size: 18px;
-    color: #cbd5e1;
-    max-width: 650px;
-    margin: 0 auto 30px;
+    color: #F5EAEA;
+    max-width: 700px;
+    margin: 0 auto 35px;
 }
 
 .btn {
     display: inline-block;
-    background: #0ea5e9;
-    color: white;
-    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--dark-maroon);
+    padding: 14px 30px;
     border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .btn:hover {
-    background: #0284c7;
+    background: white;
+    transform: translateY(-3px);
 }
 
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
 section {
-    padding: 75px 8%;
+    padding: 85px 8%;
 }
 
 .section-title {
     text-align: center;
-    font-size: 30px;
-    margin-bottom: 40px;
-    color: #0f172a;
+    font-size: 32px;
+    color: var(--maroon);
+    margin-bottom: 45px;
 }
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--gold);
+    margin: 12px auto 0;
+    border-radius: 3px;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
 
 .about {
     max-width: 850px;
     margin: auto;
     text-align: center;
-    color: #475569;
+    color: var(--muted);
+    font-size: 16px;
 }
 
+/* =========================
+   SERVICES SECTION
+========================= */
+
 .services {
-    background: #eef4fa;
+    background: var(--warm-gray);
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
     gap: 25px;
 }
 
 .card {
     background: white;
-    padding: 30px 25px;
+    padding: 32px 27px;
     border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    transition: transform 0.3s;
+    box-shadow: 0 5px 20px rgba(80,0,0,0.07);
+    border-bottom: 3px solid var(--gold);
+    transition: 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(80,0,0,0.12);
 }
 
 .card h3 {
-    color: #0369a1;
-    margin-bottom: 12px;
+    color: var(--maroon);
+    font-size: 20px;
+    margin-bottom: 15px;
 }
 
 .card p {
-    color: #64748b;
+    color: var(--muted);
     font-size: 14px;
 }
 
+/* =========================
+   PROJECTS SECTION
+========================= */
+
 .projects {
-    background: white;
+    background: var(--ivory);
 }
 
 .project-card {
-    border-left: 4px solid #0ea5e9;
+    border-left: 5px solid var(--maroon);
+    border-bottom: 3px solid var(--gold);
 }
 
 .project-card h3 {
-    color: #0f172a;
-    margin-bottom: 10px;
+    color: var(--maroon);
+    margin-bottom: 12px;
 }
 
-.project-card p {
-    color: #64748b;
-    font-size: 14px;
-}
+/* =========================
+   SKILLS SECTION
+========================= */
 
 .skills {
+    background: var(--warm-gray);
     text-align: center;
 }
 
@@ -161,198 +239,311 @@ section {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .skill-list span {
-    background: #e0f2fe;
-    color: #075985;
-    padding: 10px 18px;
+    background: var(--maroon);
+    color: white;
+    padding: 10px 20px;
     border-radius: 25px;
     font-size: 14px;
+    transition: 0.3s;
 }
 
+.skill-list span:hover {
+    background: var(--gold);
+    color: var(--dark-maroon);
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
 .contact {
-    background: #0f172a;
+    background: var(--dark-maroon);
     color: white;
     text-align: center;
 }
 
-.contact h2 {
+.contact .section-title {
     color: white;
 }
 
 .contact p {
-    color: #cbd5e1;
-    margin-bottom: 25px;
+    color: #F1DFDF;
+    margin-bottom: 30px;
 }
 
+/* =========================
+   FOOTER
+========================= */
+
 footer {
-    background: #020617;
-    color: #94a3b8;
+    background: var(--deep-maroon);
+    color: #E8DADA;
     text-align: center;
-    padding: 22px;
+    padding: 25px;
     font-size: 13px;
 }
 
-@media (max-width: 650px) {
+footer span {
+    color: var(--gold);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 700px) {
+
     header {
         flex-direction: column;
         gap: 15px;
+        padding: 18px 5%;
     }
 
     nav {
-        display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0;
+        gap: 15px;
     }
 
     .hero {
-        padding: 75px 6%;
+        padding: 85px 6%;
     }
 
     .hero h1 {
         font-size: 34px;
     }
 
+    .hero p {
+        font-size: 16px;
+    }
+
     section {
-        padding: 55px 6%;
+        padding: 60px 6%;
+    }
+
+    .section-title {
+        font-size: 27px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
+
     <div class="logo">SomayeTech</div>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
     </nav>
+
 </header>
 
+
+<!-- HERO -->
+
 <section class="hero" id="home">
-    <h1>Reliable IT Solutions for <span>Your Business</span></h1>
+
+    <h1>
+        Professional IT Solutions
+        <br>
+        <span>Built Around Your Needs</span>
+    </h1>
+
     <p>
         IT Support, Networking, System Administration
         and Web Development.
-        Practical technology solutions you can rely on.
+
+        Practical technology solutions to help
+        individuals and businesses work smarter.
     </p>
-    <a href="#contact" class="btn">Get in Touch</a>
+
+    <a href="#contact" class="btn">
+        Get in Touch
+    </a>
+
 </section>
 
+
+<!-- ABOUT -->
+
 <section id="about">
+
     <h2 class="section-title">About Me</h2>
+
     <div class="about">
+
         <p>
             Welcome to SomayeTech.
 
-            I am an IT professional with an academic background
-            in Software Engineering and experience in IT support,
-            system administration, programming and web technologies.
+            I am an IT professional with an academic
+            background in Software Engineering and
+            experience in IT support, system administration,
+            programming and web technologies.
 
-            I enjoy solving technical problems, supporting users
-            and building practical technology solutions.
+            I enjoy solving technical problems,
+            supporting users and developing practical
+            technology solutions.
 
             My goal is to help individuals and businesses
             make technology work better for them.
         </p>
+
     </div>
+
 </section>
 
+
+<!-- SERVICES -->
+
 <section class="services" id="services">
+
     <h2 class="section-title">My Services</h2>
 
     <div class="cards">
 
         <div class="card">
+
             <h3>IT Support</h3>
+
             <p>
-                Computer troubleshooting, software installation,
-                Windows configuration and technical assistance.
+                Computer troubleshooting, software
+                installation, Windows configuration
+                and technical assistance.
             </p>
+
         </div>
 
+
         <div class="card">
+
             <h3>Networking</h3>
+
             <p>
-                Network configuration, connectivity troubleshooting,
-                IP addressing and basic network administration.
+                Network configuration, connectivity
+                troubleshooting, IP addressing
+                and network administration.
             </p>
+
         </div>
 
+
         <div class="card">
+
             <h3>System Administration</h3>
+
             <p>
                 Windows Server, Linux administration,
                 user management and server configuration.
             </p>
+
         </div>
 
+
         <div class="card">
+
             <h3>Web Development</h3>
+
             <p>
-                Website creation, HTML, CSS, JavaScript,
-                WordPress and website maintenance.
+                Website creation, HTML, CSS,
+                JavaScript, WordPress and
+                website maintenance.
             </p>
+
         </div>
 
     </div>
+
 </section>
 
+
+<!-- PROJECTS -->
+
 <section class="projects" id="projects">
-    <h2 class="section-title">Selected Projects & Labs</h2>
+
+    <h2 class="section-title">
+        Selected Projects & Labs
+    </h2>
 
     <div class="cards">
 
         <div class="card project-card">
+
             <h3>Windows Server Administration</h3>
+
             <p>
                 Hands-on lab involving Active Directory,
-                DNS, DHCP, user accounts and domain management.
+                DNS, DHCP, user accounts and
+                domain management.
             </p>
+
         </div>
 
+
         <div class="card project-card">
+
             <h3>Linux Administration</h3>
+
             <p>
                 Practical exercises involving Linux users,
-                groups, permissions, services and system management.
+                groups, permissions, services and
+                system management.
             </p>
+
         </div>
 
+
         <div class="card project-card">
+
             <h3>Network Infrastructure Lab</h3>
+
             <p>
                 Virtual networking, IP configuration,
                 NAT, routing and network troubleshooting.
             </p>
+
         </div>
 
+
         <div class="card project-card">
+
             <h3>Web Development</h3>
+
             <p>
-                Website development using HTML, CSS
-                and JavaScript.
+                Website development using
+                HTML, CSS and JavaScript.
             </p>
+
         </div>
 
     </div>
+
 </section>
 
-<section class="skills">
-    <h2 class="section-title">Technical Skills</h2>
+
+<!-- SKILLS -->
+
+<section class="skills" id="skills">
+
+    <h2 class="section-title">
+        Technical Skills
+    </h2>
 
     <div class="skill-list">
+
         <span>Windows</span>
         <span>Windows Server</span>
         <span>Linux</span>
@@ -365,22 +556,41 @@ footer {
         <span>JavaScript</span>
         <span>WordPress</span>
         <span>SQL Server</span>
+
     </div>
+
 </section>
 
+
+<!-- CONTACT -->
+
 <section class="contact" id="contact">
-    <h2 class="section-title">Let's Work Together</h2>
+
+    <h2 class="section-title">
+        Let's Work Together
+    </h2>
+
     <p>
         Have a technical challenge or a project in mind?
         Feel free to get in touch.
     </p>
+
     <a href="mailto:YOUR-EMAIL@example.com" class="btn">
         Contact Me
     </a>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
-    <p>© 2026 SomayeTech. All Rights Reserved.</p>
+
+    <p>
+        © 2026 <span>SomayeTech</span>.
+        All Rights Reserved.
+    </p>
+
 </footer>
 
 </body>
