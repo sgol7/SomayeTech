@@ -144,6 +144,18 @@ Computers](screenshots/02-active-directory.png)
 
 ![DHCP Scope Options](screenshots/05-dhcp-scope-options.png)
 
+
+## Key Achievements
+
+- Installed and explored core Windows Server roles, including Active Directory Domain Services, DNS, and DHCP.
+- Created an organized Active Directory structure for departments, users, computers, and security groups.
+- Configured DNS forward and reverse lookup zones and reviewed SOA, NS, and A records.
+- Configured DHCP scope options, including the default gateway, DNS server, and DNS domain name.
+- Examined DHCP address leases and documented the use of static IP addressing for server infrastructure.
+- Practiced Windows Server administration in a multi-machine virtual lab environment.
+
+
+
 ## Skills Demonstrated
 
 -   Navigating and administering Windows Server management consoles
