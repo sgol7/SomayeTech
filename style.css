@@ -510,3 +510,43 @@ footer span {
     }
 }
 
+
+/* =========================
+   LINUX COMMANDS
+========================= */
+
+.command-list {
+    padding-left: 25px;
+}
+
+.command-list li {
+    margin-bottom: 25px;
+    padding-left: 8px;
+    color: var(--muted);
+}
+
+.command-list li strong {
+    display: block;
+    color: var(--maroon);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.command {
+    background: var(--deep-maroon);
+    color: var(--gold);
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    overflow-x: auto;
+}
+
+.screenshot-card h3 {
+    color: var(--maroon);
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+
