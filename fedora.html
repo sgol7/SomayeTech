@@ -1,0 +1,486 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fedora Linux Administration | SomayeTech</title>
+
+    <meta name="description" content="A practical Fedora Linux 45 Workstation lab covering DNF package management, Nginx installation, systemd service management and Cockpit administration in VMware.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">SomayeTech</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="linux-labs.html">Linux Labs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <p class="project-category">Linux Administration</p>
+
+            <h1>Fedora Linux Administration</h1>
+
+            <p>
+                A practical Linux administration lab using Fedora Linux 45
+                Workstation in VMware. This project explores package
+                management, web server configuration, service management
+                and web-based system administration.
+            </p>
+
+            <div class="project-actions">
+                <a href="linux-labs.html" class="secondary-btn">
+                    Back to Linux Labs
+                </a>
+
+                <a href="https://github.com/sgol7/SomayeTech/tree/main/Linux-Labs/Fedora"
+                   class="secondary-btn"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Source on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="project-content">
+
+        <!-- Overview -->
+        <section class="project-section">
+            <h2>1. Project Overview</h2>
+
+            <p>
+                This project involved installing and exploring Fedora Linux 45
+                Workstation in a virtual machine environment. The practical
+                exercises focused on common Linux administration tasks,
+                including package installation, service configuration and
+                web-based server management.
+            </p>
+
+            <p>
+                Fedora uses the RPM package format and the DNF package
+                manager. During this lab, DNF was used to search for,
+                install and manage software packages.
+            </p>
+
+            <p>
+                Nginx was installed and configured as a web server, while
+                Cockpit was explored as a browser-based interface for
+                system administration.
+            </p>
+        </section>
+
+        <!-- Lab Environment -->
+        <section class="project-section">
+            <h2>2. Lab Environment</h2>
+
+            <div class="project-info">
+
+                <div class="info-card">
+                    <h3>Virtual Machine</h3>
+
+                    <ul class="achievement-list">
+                        <li class="achievement">
+                            Virtualization: VMware Workstation
+                        </li>
+
+                        <li class="achievement">
+                            Operating System: Fedora Linux 45 Workstation
+                        </li>
+
+                        <li class="achievement">
+                            CPU: 2 virtual processors
+                        </li>
+
+                        <li class="achievement">
+                            Memory: 4 GB RAM
+                        </li>
+
+                        <li class="achievement">
+                            Virtual Disk: 40 GB
+                        </li>
+
+                        <li class="achievement">
+                            Network: NAT
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Tools and Technologies</h3>
+
+                    <div class="tech-tags">
+                        <span>Fedora Linux 45</span>
+                        <span>VMware</span>
+                        <span>DNF</span>
+                        <span>RPM</span>
+                        <span>Nginx</span>
+                        <span>systemd</span>
+                        <span>Cockpit</span>
+                        <span>firewalld</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- System Information -->
+        <section class="project-section">
+            <h2>3. System Information</h2>
+
+            <p>
+                The initial step was to inspect the installed operating
+                system and verify the Fedora environment. System
+                information and version details were checked using
+                Linux command-line tools.
+            </p>
+
+            <div class="command">
+                <span>Display operating system information</span>
+                <code>cat /etc/os-release</code>
+            </div>
+
+            <div class="command">
+                <span>Display kernel information</span>
+                <code>uname -r</code>
+            </div>
+
+            <div class="command">
+                <span>Display hostname and system information</span>
+                <code>hostnamectl</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/01-fedora-system-information.jpg"
+                    alt="Fedora Linux system information and version details"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 1. Fedora Linux system information.
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- DNF -->
+        <section class="project-section">
+            <h2>4. Package Management with DNF</h2>
+
+            <p>
+                Fedora uses DNF to manage software packages from configured
+                repositories. The lab included exploring the package
+                manager, searching for available software and installing
+                the Nginx web server.
+            </p>
+
+            <h3>DNF Package Manager</h3>
+
+            <div class="command">
+                <span>Check DNF version</span>
+                <code>dnf --version</code>
+            </div>
+
+            <div class="command">
+                <span>Update installed packages</span>
+                <code>sudo dnf upgrade</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/02-dnf-package-manager.jpg"
+                    alt="Fedora DNF package manager in the terminal"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 2. Exploring the DNF package manager.
+                </figcaption>
+            </figure>
+
+            <h3>Searching for Nginx</h3>
+
+            <p>
+                Before installation, the DNF search command was used
+                to find the Nginx package in the available repositories.
+            </p>
+
+            <div class="command">
+                <span>Search for Nginx</span>
+                <code>sudo dnf search nginx</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/03-dnf-search-nginx.jpg"
+                    alt="Searching for Nginx using DNF"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 3. Searching for the Nginx package.
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- Nginx -->
+        <section class="project-section">
+            <h2>5. Nginx Web Server Installation</h2>
+
+            <p>
+                Nginx was installed using DNF to explore web server
+                installation and configuration on Fedora.
+            </p>
+
+            <div class="command">
+                <span>Install Nginx</span>
+                <code>sudo dnf install nginx</code>
+            </div>
+
+            <div class="command">
+                <span>Start Nginx and enable it at boot</span>
+                <code>sudo systemctl enable --now nginx</code>
+            </div>
+
+            <div class="command">
+                <span>Check Nginx service status</span>
+                <code>systemctl status nginx</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/04-nginx-installation.jpg"
+                    alt="Installing Nginx on Fedora using DNF"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 4. Nginx installation using DNF.
+                </figcaption>
+            </figure>
+
+            <h3>Service Management with systemd</h3>
+
+            <p>
+                The systemctl command was used to manage the Nginx
+                service and verify that it was running correctly.
+            </p>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/05-nginx-service-status.jpg"
+                    alt="Nginx service status in Fedora"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 5. Checking the Nginx service status.
+                </figcaption>
+            </figure>
+
+            <h3>Firewall Configuration and Web Server Testing</h3>
+
+            <p>
+                The firewall was configured to allow HTTP traffic.
+                The Nginx web server was then tested through a web
+                browser to verify that the service was accessible.
+            </p>
+
+            <div class="command">
+                <span>Allow HTTP traffic through firewalld</span>
+                <code>sudo firewall-cmd --permanent --add-service=http</code>
+            </div>
+
+            <div class="command">
+                <span>Reload firewall configuration</span>
+                <code>sudo firewall-cmd --reload</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/08-nginx-web-server-test.jpg"
+                    alt="Testing the Nginx web server in a browser"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 6. Testing the Nginx web server in a browser.
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- Cockpit -->
+        <section class="project-section">
+            <h2>6. Cockpit - Web-Based Administration</h2>
+
+            <p>
+                Cockpit is a web-based administration interface that
+                provides a graphical overview of a Linux system.
+                It allows administrators to monitor system resources,
+                inspect services and perform common management tasks
+                through a browser.
+            </p>
+
+            <h3>Installation and Service Configuration</h3>
+
+            <div class="command">
+                <span>Install Cockpit</span>
+                <code>sudo dnf install cockpit</code>
+            </div>
+
+            <div class="command">
+                <span>Enable and start Cockpit</span>
+                <code>sudo systemctl enable --now cockpit.socket</code>
+            </div>
+
+            <div class="command">
+                <span>Check Cockpit service</span>
+                <code>systemctl status cockpit.socket</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/06-cockpit-installation.jpg"
+                    alt="Installing Cockpit on Fedora"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 7. Installing Cockpit.
+                </figcaption>
+            </figure>
+
+            <h3>Cockpit Dashboard</h3>
+
+            <p>
+                After installation, Cockpit was accessed through a
+                web browser using the Fedora virtual machine's
+                network address and port 9090.
+            </p>
+
+            <div class="command">
+                <span>Cockpit web interface</span>
+                <code>https://&lt;fedora-ip-address&gt;:9090</code>
+            </div>
+
+            <figure class="screenshot-card">
+                <img
+                    src="Linux-Labs/Fedora/screenshots/07-cockpit-dashboard.jpg"
+                    alt="Cockpit system administration dashboard on Fedora"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Figure 8. Cockpit system administration dashboard.
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- Skills -->
+        <section class="project-section">
+            <h2>7. Skills and Learning Outcomes</h2>
+
+            <p>
+                This lab provided practical experience with Fedora
+                Linux and introduced several important Linux
+                administration concepts.
+            </p>
+
+            <ul class="achievement-list">
+                <li class="achievement">
+                    Installing and exploring Fedora Linux in VMware.
+                </li>
+
+                <li class="achievement">
+                    Understanding RPM packages and DNF package management.
+                </li>
+
+                <li class="achievement">
+                    Searching for and installing software packages.
+                </li>
+
+                <li class="achievement">
+                    Installing and configuring the Nginx web server.
+                </li>
+
+                <li class="achievement">
+                    Managing services using systemd and systemctl.
+                </li>
+
+                <li class="achievement">
+                    Configuring firewall access for HTTP traffic.
+                </li>
+
+                <li class="achievement">
+                    Installing and exploring Cockpit.
+                </li>
+
+                <li class="achievement">
+                    Testing a web server through a browser.
+                </li>
+            </ul>
+
+            <div class="tech-tags">
+                <span>Linux Administration</span>
+                <span>Fedora</span>
+                <span>DNF</span>
+                <span>RPM</span>
+                <span>Nginx</span>
+                <span>systemd</span>
+                <span>Cockpit</span>
+                <span>Networking</span>
+                <span>Firewall</span>
+                <span>VMware</span>
+            </div>
+        </section>
+
+        <!-- Notes -->
+        <section class="project-section">
+            <h2>8. Project Notes</h2>
+
+            <p>
+                Fedora Workstation 45 was the edition installed and
+                used for the practical exercises in this lab.
+                Although the comparison project focuses on Fedora
+                Server and Ubuntu Server, the tools and administration
+                concepts explored here are also relevant to Fedora
+                server environments.
+            </p>
+
+            <p class="project-note">
+                This project was completed in a virtual lab environment
+                for educational and practical learning purposes.
+            </p>
+        </section>
+
+        <!-- Navigation -->
+        <section class="project-section">
+            <div class="project-actions">
+                <a href="ubuntu.html" class="secondary-btn">
+                    Ubuntu Linux Lab
+                </a>
+
+                <a href="linux-comparison.html" class="secondary-btn">
+                    Fedora vs Ubuntu Comparison
+                </a>
+
+                <a href="linux-labs.html" class="secondary-btn">
+                    All Linux Labs
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SomayeTech. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+```
