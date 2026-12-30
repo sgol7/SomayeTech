@@ -7,95 +7,444 @@
 
     <title>Fedora vs Ubuntu | SomayeTech</title>
 
-    <meta name="description" content="A practical comparison of Fedora Server and Ubuntu Server, covering package management, release models, security, system administration and common Linux commands.">
+    <meta name="description" content="A practical technical comparison of Fedora Server and Ubuntu Server, including package management, system administration, security and release models.">
 
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .project-hero {
+            background: linear-gradient(135deg, var(--deep-maroon), var(--maroon), #990000);
+            color: white;
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .project-hero h1 {
+            font-size: 40px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .project-hero h1 span {
+            color: var(--gold);
+        }
+
+        .project-hero p {
+            max-width: 800px;
+            margin: auto;
+            color: #F5EAEA;
+            font-size: 17px;
+        }
+
+        .project-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .project-section {
+            margin-bottom: 55px;
+        }
+
+        .project-section h2 {
+            color: var(--maroon);
+            font-size: 27px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 10px;
+        }
+
+        .project-section p,
+        .project-section li {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .project-section ul {
+            padding-left: 25px;
+            margin-top: 12px;
+        }
+
+        .project-section li {
+            margin-bottom: 10px;
+        }
+
+        .project-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            border-left: 5px solid var(--maroon);
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(80,0,0,0.07);
+        }
+
+        .info-card h3 {
+            color: var(--maroon);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .info-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .achievement-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .achievement {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(80,0,0,0.06);
+        }
+
+        .achievement h3 {
+            color: var(--maroon);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .achievement p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tech-tags span {
+            background: var(--maroon);
+            color: white;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-size: 13px;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .screenshot-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(80,0,0,0.08);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            display: block;
+            object-fit: contain;
+            background: var(--warm-gray);
+        }
+
+        .screenshot-card h3 {
+            color: var(--maroon);
+            padding: 15px 18px 5px;
+            font-size: 17px;
+        }
+
+        .screenshot-card p {
+            color: var(--muted);
+            padding: 0 18px 18px;
+            font-size: 13px;
+        }
+
+        .project-note {
+            background: var(--warm-gray);
+            padding: 22px;
+            border-left: 5px solid var(--gold);
+            border-radius: 6px;
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            background: var(--maroon);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: var(--dark-maroon);
+            transform: translateY(-3px);
+        }
+
+        .command {
+            background: #2B2020;
+            color: var(--gold);
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-family: monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        /* Comparison Table */
+
+        .comparison-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(80,0,0,0.07);
+        }
+
+        .comparison-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: var(--maroon);
+            color: var(--gold);
+            padding: 16px;
+            font-size: 15px;
+        }
+
+        .comparison-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #E8E1D8;
+            color: var(--muted);
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        .comparison-table tbody tr:nth-child(even) {
+            background: var(--warm-gray);
+        }
+
+        .comparison-table td:first-child {
+            font-weight: bold;
+            color: var(--maroon);
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #F0F0D8;
+        }
+
+        @media (max-width: 700px) {
+            .project-hero {
+                padding: 65px 6%;
+            }
+
+            .project-hero h1 {
+                font-size: 30px;
+            }
+
+            .project-section h2 {
+                font-size: 24px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 11px;
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Header -->
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo">SomayeTech</a>
+<!-- HEADER -->
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="linux-labs.html">Linux Labs</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
 
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <p class="project-category">Linux Administration</p>
+    <div class="logo">
+        <a href="index.html">
+            <img src="somayetech-logo-2.svg" alt="SomayeTech - Home" height="40">
+        </a>
+    </div>
 
-            <h1>Fedora Server vs Ubuntu Server</h1>
+    <nav>
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- PROJECT HERO -->
+
+<div class="project-hero">
+
+    <h1>
+        Linux Administration
+        <br>
+        <span>Fedora vs Ubuntu</span>
+    </h1>
+
+    <p>
+        A technical comparison of Fedora Server and Ubuntu Server,
+        focusing on package management, system administration,
+        security, release models and practical Linux commands.
+    </p>
+
+    <div class="project-actions">
+
+        <a href="index.html#projects" class="btn">
+            Back to Projects
+        </a>
+
+        <a href="https://github.com/sgol7/SomayeTech/tree/main/Linux-Labs/Comparison"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="secondary-btn">
+            View Source on GitHub
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- PROJECT CONTENT -->
+
+<section>
+
+    <div class="project-content">
+
+
+        <!-- OVERVIEW -->
+
+        <div class="project-section">
+
+            <h2>Project Overview</h2>
 
             <p>
-                A practical comparison of two popular Linux server
-                distributions, exploring their package management,
-                system administration tools, security approaches,
-                release models and typical use cases.
+                Fedora Server and Ubuntu Server are two popular
+                Linux distributions used in server environments.
+                Both provide powerful tools for system administration,
+                networking and service management.
             </p>
 
-            <div class="project-actions">
-                <a href="linux-labs.html" class="secondary-btn">
-                    Back to Linux Labs
-                </a>
-            </div>
+            <p>
+                This project compares their package management systems,
+                software formats, release approaches, security tools
+                and common administration commands.
+            </p>
+
+            <p>
+                The comparison is based on technical research and
+                practical Linux learning exercises.
+            </p>
+
         </div>
-    </section>
 
-    <!-- Main Content -->
-    <main class="project-content">
 
-        <!-- Introduction -->
-        <section class="project-section">
-            <h2>1. Introduction</h2>
+        <!-- DISTRIBUTION IMAGE -->
 
-            <p>
-                Fedora Server and Ubuntu Server are widely used Linux
-                distributions designed for server environments.
-                Both provide powerful administration tools, networking
-                capabilities and services for managing server
-                infrastructure.
-            </p>
+        <div class="project-section">
 
-            <p>
-                Although they share many Linux fundamentals, they differ
-                in their package management systems, release strategies,
-                security technologies and administration approaches.
-            </p>
+            <h2>Fedora and Ubuntu</h2>
 
-            <p>
-                This comparison focuses on their technical differences
-                and practical applications in Linux system administration.
-            </p>
-        </section>
+            <div class="screenshot-grid">
 
-        <!-- Distribution Image -->
-        <section class="project-section">
-            <h2>2. Distribution Overview</h2>
+                <div class="screenshot-card">
 
-            <figure class="screenshot-card">
-                <img
-                    src="Linux-Labs/Comparison/screenshots/fedora-vs-ubuntu.png"
-                    alt="Fedora and Ubuntu Linux distributions comparison"
-                >
-                <figcaption>
-                    Figure 1. Fedora and Ubuntu Linux distributions.
-                </figcaption>
-            </figure>
-        </section>
+                    <img
+                        src="Linux-Labs/Comparison/screenshots/fedora-vs-ubuntu.png"
+                        alt="Fedora and Ubuntu Linux distributions comparison">
 
-        <!-- Comparison Table -->
-        <section class="project-section">
-            <h2>3. Technical Comparison</h2>
+                    <h3>Fedora vs Ubuntu</h3>
 
-            <div class="table-responsive">
-                <table>
+                    <p>
+                        Visual comparison of the two Linux distributions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DISTRIBUTION OVERVIEW -->
+
+        <div class="project-section">
+
+            <h2>Distribution Overview</h2>
+
+            <div class="project-info">
+
+                <div class="info-card">
+
+                    <h3>Fedora Server</h3>
+
+                    <p>
+                        Fedora is an independent Linux distribution
+                        that uses RPM packages and the DNF package
+                        manager. It provides relatively recent
+                        software and technologies.
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>Ubuntu Server</h3>
+
+                    <p>
+                        Ubuntu is based on Debian and uses DEB
+                        packages with APT. It offers regular releases
+                        and Long Term Support versions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPARISON TABLE -->
+
+        <div class="project-section">
+
+            <h2>Technical Comparison</h2>
+
+            <div class="comparison-table-wrapper">
+
+                <table class="comparison-table">
+
                     <thead>
                         <tr>
                             <th>Feature</th>
@@ -105,6 +454,7 @@
                     </thead>
 
                     <tbody>
+
                         <tr>
                             <td>Distribution Family</td>
                             <td>Independent Linux distribution</td>
@@ -124,15 +474,15 @@
                         </tr>
 
                         <tr>
-                            <td>Install Packages</td>
-                            <td><code>sudo dnf install nginx</code></td>
-                            <td><code>sudo apt install nginx</code></td>
+                            <td>Install Package</td>
+                            <td>sudo dnf install nginx</td>
+                            <td>sudo apt install nginx</td>
                         </tr>
 
                         <tr>
                             <td>Update Packages</td>
-                            <td><code>sudo dnf upgrade</code></td>
-                            <td><code>sudo apt update && sudo apt upgrade</code></td>
+                            <td>sudo dnf upgrade</td>
+                            <td>sudo apt update && sudo apt upgrade</td>
                         </tr>
 
                         <tr>
@@ -154,260 +504,262 @@
                         </tr>
 
                         <tr>
-                            <td>Release Model</td>
+                            <td>Release Approach</td>
                             <td>Regular releases</td>
                             <td>Regular releases and LTS versions</td>
                         </tr>
 
                         <tr>
                             <td>Typical Use</td>
-                            <td>Modern server technologies and testing new features</td>
-                            <td>Stable server deployments and long-term support</td>
+                            <td>Modern technologies and server testing</td>
+                            <td>Stable deployments and long-term support</td>
                         </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
 
-        <!-- Package Management -->
-        <section class="project-section">
-            <h2>4. Package Management</h2>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- PACKAGE MANAGEMENT -->
+
+        <div class="project-section">
+
+            <h2>Package Management</h2>
 
             <div class="project-info">
 
                 <div class="info-card">
+
                     <h3>Fedora - DNF</h3>
 
                     <p>
-                        Fedora uses the DNF package manager to install,
-                        update, search and remove RPM packages.
+                        Fedora uses DNF to search, install,
+                        update and remove RPM software packages.
                     </p>
 
                     <div class="command">
-                        <span>Search for a package</span>
-                        <code>sudo dnf search nginx</code>
+                        dnf search nginx
                     </div>
 
                     <div class="command">
-                        <span>Install a package</span>
-                        <code>sudo dnf install nginx</code>
+                        sudo dnf install nginx
                     </div>
 
                     <div class="command">
-                        <span>Update packages</span>
-                        <code>sudo dnf upgrade</code>
+                        sudo dnf upgrade
                     </div>
+
                 </div>
 
                 <div class="info-card">
+
                     <h3>Ubuntu - APT</h3>
 
                     <p>
-                        Ubuntu uses APT to manage DEB packages and
-                        maintain software repositories.
+                        Ubuntu uses APT to manage DEB packages
+                        and software repositories.
                     </p>
 
                     <div class="command">
-                        <span>Search for a package</span>
-                        <code>apt search nginx</code>
+                        apt search nginx
                     </div>
 
                     <div class="command">
-                        <span>Install a package</span>
-                        <code>sudo apt install nginx</code>
+                        sudo apt install nginx
                     </div>
 
                     <div class="command">
-                        <span>Update packages</span>
-                        <code>sudo apt update && sudo apt upgrade</code>
+                        sudo apt update && sudo apt upgrade
                     </div>
+
                 </div>
 
             </div>
 
-            <p class="project-note">
-                <strong>Key difference:</strong>
-                DNF manages RPM packages, while APT manages DEB packages.
-                Both provide repository-based package management.
-            </p>
-        </section>
+        </div>
 
-        <!-- System Administration -->
-        <section class="project-section">
-            <h2>5. Service Management with systemd</h2>
+
+        <!-- SYSTEMD -->
+
+        <div class="project-section">
+
+            <h2>Service Management with systemd</h2>
 
             <p>
-                Both distributions use systemd to manage system services.
-                The systemctl command provides a consistent way to start,
-                stop, enable and inspect services.
+                Both Fedora and Ubuntu use systemd to manage
+                system services. The systemctl command provides
+                a consistent approach to service administration.
             </p>
 
-            <div class="command">
-                <span>Check service status</span>
-                <code>systemctl status nginx</code>
-            </div>
+            <ul>
 
-            <div class="command">
-                <span>Start a service</span>
-                <code>sudo systemctl start nginx</code>
-            </div>
-
-            <div class="command">
-                <span>Enable a service at boot</span>
-                <code>sudo systemctl enable nginx</code>
-            </div>
-
-            <div class="command">
-                <span>Enable and start a service</span>
-                <code>sudo systemctl enable --now nginx</code>
-            </div>
-
-            <div class="command">
-                <span>Stop a service</span>
-                <code>sudo systemctl stop nginx</code>
-            </div>
-        </section>
-
-        <!-- Security -->
-        <section class="project-section">
-            <h2>6. Security and Firewall</h2>
-
-            <div class="project-info">
-
-                <div class="info-card">
-                    <h3>Fedora</h3>
-
-                    <ul class="achievement-list">
-                        <li class="achievement">
-                            SELinux provides mandatory access control.
-                        </li>
-
-                        <li class="achievement">
-                            firewalld manages firewall rules and network zones.
-                        </li>
-
-                        <li class="achievement">
-                            Security policies help restrict access to system resources.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="info-card">
-                    <h3>Ubuntu</h3>
-
-                    <ul class="achievement-list">
-                        <li class="achievement">
-                            AppArmor provides application-level access control.
-                        </li>
-
-                        <li class="achievement">
-                            UFW offers a simplified firewall management interface.
-                        </li>
-
-                        <li class="achievement">
-                            Security updates help maintain system protection.
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Advantages and Limitations -->
-        <section class="project-section">
-            <h2>7. Advantages and Considerations</h2>
-
-            <div class="project-info">
-
-                <div class="info-card">
-                    <h3>Fedora Server</h3>
-
-                    <ul class="achievement-list">
-                        <li class="achievement">
-                            Access to newer software versions and technologies.
-                        </li>
-
-                        <li class="achievement">
-                            Strong integration with SELinux.
-                        </li>
-
-                        <li class="achievement">
-                            Useful for learning modern Linux administration.
-                        </li>
-
-                        <li class="achievement">
-                            Shorter support lifecycle compared with Ubuntu LTS.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="info-card">
-                    <h3>Ubuntu Server</h3>
-
-                    <ul class="achievement-list">
-                        <li class="achievement">
-                            LTS releases provide long-term maintenance.
-                        </li>
-
-                        <li class="achievement">
-                            Large software repository and community.
-                        </li>
-
-                        <li class="achievement">
-                            Widely used in cloud and server environments.
-                        </li>
-
-                        <li class="achievement">
-                            Some newer software versions may not be available
-                            in the standard repositories.
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Practical Learning -->
-        <section class="project-section">
-            <h2>8. Practical Learning and Skills</h2>
-
-            <p>
-                Working with both distributions helped develop practical
-                knowledge of Linux system administration and the
-                differences between RPM-based and Debian-based systems.
-            </p>
-
-            <ul class="achievement-list">
-                <li class="achievement">
-                    Understanding Linux distribution families and package formats.
+                <li>
+                    <strong>Check Service Status</strong>
+                    <div class="command">
+                        systemctl status nginx
+                    </div>
                 </li>
 
-                <li class="achievement">
-                    Using DNF and APT for software management.
+                <li>
+                    <strong>Start a Service</strong>
+                    <div class="command">
+                        sudo systemctl start nginx
+                    </div>
                 </li>
 
-                <li class="achievement">
-                    Installing and managing Nginx.
+                <li>
+                    <strong>Enable a Service at Boot</strong>
+                    <div class="command">
+                        sudo systemctl enable nginx
+                    </div>
                 </li>
 
-                <li class="achievement">
-                    Managing system services with systemd.
+                <li>
+                    <strong>Enable and Start a Service</strong>
+                    <div class="command">
+                        sudo systemctl enable --now nginx
+                    </div>
                 </li>
 
-                <li class="achievement">
-                    Exploring Cockpit for web-based server administration.
-                </li>
-
-                <li class="achievement">
-                    Understanding Linux security and firewall approaches.
-                </li>
-
-                <li class="achievement">
-                    Comparing server administration tools and workflows.
-                </li>
             </ul>
 
+        </div>
+
+
+        <!-- SECURITY -->
+
+        <div class="project-section">
+
+            <h2>Security and Firewall</h2>
+
+            <div class="project-info">
+
+                <div class="info-card">
+
+                    <h3>Fedora</h3>
+
+                    <p>
+                        Fedora commonly uses SELinux for
+                        mandatory access control and firewalld
+                        for firewall management.
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>Ubuntu</h3>
+
+                    <p>
+                        Ubuntu commonly uses AppArmor for
+                        application access control and UFW
+                        as a simplified firewall interface.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADVANTAGES -->
+
+        <div class="project-section">
+
+            <h2>Advantages and Considerations</h2>
+
+            <div class="achievement-list">
+
+                <div class="achievement">
+
+                    <h3>Fedora Server</h3>
+
+                    <p>
+                        Access to newer software and technologies,
+                        strong SELinux integration and a useful
+                        environment for learning modern Linux
+                        administration.
+                    </p>
+
+                </div>
+
+                <div class="achievement">
+
+                    <h3>Ubuntu Server</h3>
+
+                    <p>
+                        LTS releases, broad community support,
+                        extensive software repositories and
+                        widespread use in cloud environments.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRACTICAL LEARNING -->
+
+        <div class="project-section">
+
+            <h2>Practical Learning and Skills</h2>
+
+            <p>
+                Working with Linux distributions and comparing
+                their administration tools helps build an
+                understanding of different Linux environments.
+            </p>
+
+            <div class="achievement-list">
+
+                <div class="achievement">
+                    <h3>Package Management</h3>
+                    <p>
+                        Understanding DNF, APT, RPM and DEB packages.
+                    </p>
+                </div>
+
+                <div class="achievement">
+                    <h3>Service Administration</h3>
+                    <p>
+                        Managing services with systemd and systemctl.
+                    </p>
+                </div>
+
+                <div class="achievement">
+                    <h3>Web Server Administration</h3>
+                    <p>
+                        Installing and testing Nginx.
+                    </p>
+                </div>
+
+                <div class="achievement">
+                    <h3>System Administration</h3>
+                    <p>
+                        Exploring Cockpit and Linux administration tools.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TECHNOLOGIES -->
+
+        <div class="project-section">
+
+            <h2>Technologies & Tools</h2>
+
             <div class="tech-tags">
+
                 <span>Fedora</span>
                 <span>Ubuntu</span>
                 <span>Linux</span>
@@ -420,56 +772,77 @@
                 <span>Cockpit</span>
                 <span>SELinux</span>
                 <span>AppArmor</span>
+
             </div>
-        </section>
 
-        <!-- Important Note -->
-        <section class="project-section">
-            <h2>9. Lab Environment and Notes</h2>
+        </div>
 
-            <p>
-                Fedora Linux 45 Workstation was installed and explored
-                in VMware Workstation as part of the practical lab.
-                The exercises included package management, Nginx,
-                systemd and Cockpit.
-            </p>
 
-            <p>
-                The comparison in this report focuses on Fedora Server
-                and Ubuntu Server. The practical Fedora exercises were
-                performed on the Workstation edition; the server
-                comparison is based on the features and administration
-                approaches of the two server distributions.
-            </p>
+        <!-- PROJECT NOTES -->
 
-            <p class="project-note">
-                This project is an educational lab and comparison.
-                It is not a production server deployment.
-            </p>
-        </section>
+        <div class="project-section">
 
-        <!-- Navigation -->
-        <section class="project-section">
-            <div class="project-actions">
-                <a href="linux-labs.html" class="secondary-btn">
-                    Back to Linux Labs
-                </a>
+            <h2>Project Notes</h2>
 
-                <a href="index.html" class="secondary-btn">
-                    Back to Home
-                </a>
+            <div class="project-note">
+
+                <p>
+                    Fedora Linux 45 Workstation was installed
+                    and used for the practical Fedora exercises.
+                    The comparison in this project focuses on
+                    Fedora Server and Ubuntu Server.
+                </p>
+
+                <p>
+                    The practical Fedora exercises are relevant
+                    to several server administration concepts,
+                    but the installed Fedora edition was
+                    Workstation, not Server.
+                </p>
+
+                <p>
+                    This project is an educational comparison
+                    and not a production server deployment.
+                </p>
+
             </div>
-        </section>
 
-    </main>
+        </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>
-            &copy; 2026 SomayeTech. All rights reserved.
-        </p>
-    </footer>
+
+        <!-- BACK TO PROJECTS -->
+
+        <div class="project-actions">
+
+            <a href="index.html#projects" class="btn">
+                Back to Projects
+            </a>
+
+            <a href="ubuntu.html" class="secondary-btn">
+                Ubuntu Linux Lab
+            </a>
+
+            <a href="fedora.html" class="secondary-btn">
+                Fedora Linux Lab
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>SomayeTech</span>.
+        All Rights Reserved.
+    </p>
+
+</footer>
 
 </body>
 </html>
-
