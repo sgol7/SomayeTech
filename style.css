@@ -556,3 +556,17 @@ footer span {
     margin-top: 15px;
     font-size: 18px;
 }
+
+/* Linux Labs - Distribution Buttons */
+
+.info-card .secondary-btn {
+    background: var(--maroon);
+    color: var(--gold);
+    border: 2px solid var(--maroon);
+}
+
+.info-card .secondary-btn:hover {
+    background: var(--gold);
+    color: var(--dark-maroon);
+    border-color: var(--gold);
+}
