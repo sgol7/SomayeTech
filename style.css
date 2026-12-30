@@ -570,3 +570,17 @@ footer span {
     color: var(--dark-maroon);
     border-color: var(--gold);
 }
+
+/* Linux Comparison Button */
+
+.project-section > .project-actions .secondary-btn {
+    background: var(--maroon);
+    color: var(--gold);
+    border: 2px solid var(--maroon);
+}
+
+.project-section > .project-actions .secondary-btn:hover {
+    background: var(--gold);
+    color: var(--dark-maroon);
+    border-color: var(--gold);
+}
