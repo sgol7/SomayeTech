@@ -98,18 +98,15 @@
 /* ACHIEVEMENT CARDS */
 
 .network-page .achievement-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 18px;
     margin-top: 22px;
 }
 
 .network-page .achievement {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    border-bottom: 3px solid var(--gold);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    flex: 1 1 calc(25% - 18px);
+    min-width: 0;
     box-sizing: border-box;
 }
 
@@ -125,6 +122,12 @@
 .network-page .achievement ul {
     padding-left: 20px;
     line-height: 1.9;
+}
+
+@media (max-width: 700px) {
+    .network-page .achievement {
+        flex-basis: 100%;
+    }
 }
 
 /* TECHNOLOGY TAGS */
